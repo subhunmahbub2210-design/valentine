@@ -1,0 +1,605 @@
+:root{
+  --bg1:#2a0012;
+  --bg2:#4a001f;
+  --btn:#ffb3d9;
+  --btnText:#3b0018;
+  --white:#ffffff;
+  --glass: rgba(255,255,255,0.10);
+  --shadow: 0 14px 30px rgba(0,0,0,0.40);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--white);
+}
+
+/* Floaters */
+#floatLayer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+.floater{
+  position:absolute;
+  will-change: transform, opacity;
+  opacity: 0.95;
+  filter: drop-shadow(0 8px 14px rgba(0,0,0,0.45));
+  animation: floatUp 7.5s linear infinite;
+}
+@keyframes floatUp{
+  from { transform: translateY(110vh); opacity: 0; }
+  10%  { opacity: 1; }
+  to   { transform: translateY(-120px); opacity: 0; }
+}
+
+/* Pop */
+.pop{ animation: popVanish 0.45s ease forwards !important; }
+@keyframes popVanish{
+  0%{ transform: scale(1); opacity: 1; }
+  60%{ transform: scale(1.35); opacity: 1; }
+  100%{ transform: scale(0.3); opacity: 0; }
+}
+
+/* Confetti */
+.confetti{
+  position:fixed;
+  z-index:5;
+  animation: confPop 1.1s ease-out forwards;
+}
+@keyframes confPop{
+  from { transform: scale(0.25); opacity: 1; }
+  to   { transform: scale(1.7); opacity: 0; }
+}
+
+/* Card */
+.container{
+  z-index:2;
+  text-align:center;
+  padding: 22px 18px;
+  width: min(600px, 92vw);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  position:relative;
+}
+
+/* Glow */
+.glow-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 30% 10%, rgba(255,179,217,0.55), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(255,179,217,0.35), transparent 55%);
+  filter: blur(12px);
+  opacity: 0.90;
+  z-index:-1;
+}
+
+h1{
+  margin: 0 0 8px 0;
+  font-family:"Playfair Display", serif;
+  font-size: 2.1rem;
+  letter-spacing: 0.4px;
+}
+
+.sub{
+  margin: 0 0 16px 0;
+  min-height: 22px;
+  color: rgba(255,255,255,0.92);
+}
+
+.love-line{
+  margin: 14px 0 14px 0;
+  font-family:"Playfair Display", serif;
+  font-size: 2.05rem;
+  font-weight: 700;
+  text-shadow: 0 8px 22px rgba(255,179,217,0.40), 0 10px 22px rgba(0,0,0,0.35);
+}
+
+.hidden{
+  opacity:0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Buttons */
+.buttons{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+button{
+  background: var(--btn);
+  color: var(--btnText);
+  border:none;
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor:pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  transition: transform .18s ease, filter .18s ease, opacity .25s ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.btn-float{ animation: floatBtn 2.2s ease-in-out infinite; }
+@keyframes floatBtn{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-4px); }
+}
+
+button:hover{ transform: translateY(-2px) scale(1.10); filter: brightness(1.03); }
+button:active{ transform: translateY(-1px) scale(1.14); }
+
+/* Sparkles */
+.sparkle{
+  position:fixed;
+  z-index:9999;
+  transform: translate(-50%, -50%);
+  pointer-events:none;
+  animation: sparkleFade .6s ease forwards;
+}
+@keyframes sparkleFade{
+  from { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+  to   { opacity: 0; transform: translate(-50%,-70%) scale(1.35); }
+}
+
+/* ===================== PAGE 2 ONLY ===================== */
+
+/* Whole page fade-in on load */
+body.page2{
+  opacity: 0;
+  transform: scale(1.01);
+  transition: opacity .55s ease, transform .55s ease;
+}
+body.page2.loaded{
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Bigger card for page 2 only */
+.page2-card{
+  width: min(760px, 94vw);
+  padding: 34px 26px;
+  border-radius: 26px;
+}
+
+/* Nice exit fade when YES is clicked */
+.page2-card.fade-out{
+  animation: p2FadeOut .55s ease forwards;
+}
+@keyframes p2FadeOut{
+  to{ opacity:0; transform: translateY(10px) scale(1.02); }
+}
+/* ===================== PAGE 2 OVERRIDES (MUST BE AT BOTTOM) ===================== */
+
+/* Whole page fade-in on load */
+body.page2{
+  opacity: 0;
+  transform: translateY(10px) scale(1.01);
+  transition: opacity .65s ease, transform .65s ease;
+}
+body.page2.loaded{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Bigger card (FORCE bigger even if older rules exist) */
+.page2-card{
+  width: min(820px, 94vw) !important;
+  padding: 40px 30px !important;
+  border-radius: 28px !important;
+}
+
+/* Slightly larger text for the bigger card */
+.page2-card h1{ font-size: 2.4rem; }
+.page2-card .love-line{ font-size: 2.25rem; }
+
+/* Smooth exit (optional) */
+.page2-card.fade-out{
+  animation: p2FadeOut .55s ease forwards;
+}
+@keyframes p2FadeOut{
+  to{ opacity:0; transform: translateY(10px) scale(1.02); }
+}
+/* ===================== PAGE 2 OVERRIDES (BOTTOM) ===================== */
+body.page2{
+  opacity: 0;
+  transform: translateY(10px) scale(1.01);
+  transition: opacity .65s ease, transform .65s ease;
+}
+body.page2.loaded{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.page2-card{
+  width: min(1000px, 94vw) !important;
+  padding: 40px 30px !important;
+  border-radius: 28px !important;
+}
+
+.page2-card h1{ font-size: 2.4rem; }
+.page2-card .love-line{ font-size: 2.25rem; }
+
+.page2-card.fade-out{
+  animation: p2FadeOut .55s ease forwards;
+}
+@keyframes p2FadeOut{
+  to{ opacity:0; transform: translateY(10px) scale(1.02); }
+}
+/* PAGE 2 FADE IN */
+body.page2{
+  opacity:0;
+  transform: translateY(15px) scale(1.02);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+body.page2.loaded{
+  opacity:1;
+  transform: translateY(0) scale(1);
+}
+/* ===== PAGE 2 CARD BIGGER ===== */
+
+.page2-card{
+  width: min(820px, 94vw) !important;
+  padding: 50px 40px !important;
+  border-radius: 30px !important;
+  transform: scale(0.95);
+  opacity: 0;
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.page2-card.loaded{
+  opacity: 1;
+  transform: scale(1);
+}
+
+.page2-card h1{
+  font-size: 2.6rem;
+}
+
+.page2-card .love-line{
+  font-size: 2.3rem;
+}
+/* ================= PAGE 2 ONLY (fade + bigger card) ================= */
+
+body.page2.fade-page{
+  opacity: 0;
+  animation: pageFadeIn 0.8s ease forwards;
+}
+
+@keyframes pageFadeIn{
+  to{ opacity: 1; }
+}
+
+/* fade-out when leaving */
+body.page2.fade-out-page{
+  animation: pageFadeOut 0.65s ease forwards;
+}
+@keyframes pageFadeOut{
+  to{ opacity:0; transform: scale(1.02); }
+}
+
+/* Bigger card */
+body.page2 .page2-card{
+  width: min(860px, 94vw);
+  padding: 44px 34px 36px 34px;
+  border-radius: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* show class to override hidden */
+body.page2 .show{
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Back button (top-left inside card) */
+body.page2 .p2back{
+  position:absolute;
+  left: 16px;
+  top: 16px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+/* mini message */
+body.page2 .page2-mini{
+  margin-top: 18px;
+  min-height: 22px;
+  opacity: 0.92;
+  font-weight: 700;
+}
+/* ================= PAGE 2 REFINED ================= */
+
+.page2-card{
+  width: min(820px, 95vw);
+  padding: 60px 40px;
+  transform: scale(0.96);
+  opacity: 0;
+  transition: all .7s ease;
+}
+
+.page2-card.show{
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Fade items inside */
+.fade-item{
+  opacity:0;
+  transform: translateY(15px);
+  transition: all .6s ease;
+}
+
+.fade-item.show{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* Bigger typography */
+.page2-card h1{
+  font-size: 2.6rem;
+}
+
+.page2-card .love-line{
+  font-size: 2.4rem;
+}
+
+.back-btn:hover{
+  transform: scale(1.05);
+}
+/* PAGE 2 VISIBILITY FIX */
+body.page2{
+  opacity:0;
+  transition: opacity .6s ease;
+}
+
+body.page2.loaded{
+  opacity:1;
+}
+/* PAGE 2 BACK BUTTON (bottom left of screen) */
+body.page2 .back-btn{
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  background: rgba(255,179,217,0.95);
+  color:#3b0018;
+  border:none;
+  padding:10px 18px;
+  border-radius:999px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+  transition: all .2s ease;
+  z-index: 999;
+}
+body.page2 .back-btn:hover{
+  transform: scale(1.06);
+}
+/* ===== PAGE 2 BACK BUTTON (TRUE OUTSIDE CORNER) ===== */
+
+body.page2 .back-btn{
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+
+  background: rgba(255,179,217,0.95);
+  color:#3b0018;
+  border:none;
+  padding:12px 20px;
+  border-radius:999px;
+  font-weight:800;
+  font-size: 0.95rem;
+  cursor:pointer;
+
+  box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+  transition: transform .2s ease;
+
+  z-index: 9999; /* ABOVE EVERYTHING */
+}
+
+body.page2 .back-btn:hover{
+  transform: scale(1.08);
+}
+/* ================= FINAL PAGE ================= */
+
+body.final-page{
+  background:
+    radial-gradient(circle at 20% 20%, #ff5c8a33, transparent 60%),
+    radial-gradient(circle at 80% 80%, #ff2e6f33, transparent 60%),
+    linear-gradient(180deg, #140007, #000000);
+}
+
+/* Card fade like letter page */
+.final-card{
+  width:min(1050px, 96vw);
+  padding:60px 50px;
+  border-radius:30px;
+  background: linear-gradient(145deg, rgba(255,105,150,0.12), rgba(255,255,255,0.05));
+  backdrop-filter: blur(14px);
+  border:1px solid rgba(255,255,255,0.15);
+  box-shadow:0 25px 60px rgba(255,0,80,0.25);
+  text-align:center;
+  position:relative;
+
+  opacity:0;
+  transform: translateY(20px) scale(0.98);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.final-card.show{
+  opacity:1;
+  transform: translateY(0) scale(1);
+}
+
+/* Paragraph fade exactly like letter lines */
+.final-text{
+  opacity:0;
+  transform: translateY(10px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.final-text.show{
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* Paragraph */
+.final-text{
+  font-family:"Playfair Display", serif;
+  font-size:1.25rem;
+  line-height:1.7;
+  color:#ffeaf3;
+  opacity:0;
+  transform:translateY(20px);
+  transition:all .8s ease;
+}
+
+.final-text.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Button */
+.memory-btn{
+  margin-top:8px;
+  padding:16px 40px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff4d8d,#ff1f6b);
+  color:white;
+  font-weight:800;
+  font-size:1.1rem;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 15px 35px rgba(255,0,90,0.45);
+  transition:all .25s ease;
+  animation:floatBtn 2.5s ease-in-out infinite;
+}
+
+.memory-btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 20px 45px rgba(255,0,90,0.6);
+}
+
+/* Back button */
+.final-back{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  padding:12px 22px;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff4d8d,#ff1f6b);
+  color:white;
+  font-weight:800;
+  border:none;
+  cursor:pointer;
+  box-shadow:0 12px 28px rgba(255,0,90,0.45);
+  animation:floatBtn 2.5s ease-in-out infinite;
+  z-index:9999;
+}
+
+.final-back:hover{
+  transform:scale(1.08);
+}
+
+/* Float animation */
+@keyframes floatBtn{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-6px); }
+}
+/* ===================== FINAL PAGE (fade like letter) ===================== */
+
+body.final-page{
+  overflow:hidden;
+}
+
+/* card fade in */
+.final-card{
+  width: min(980px, 94vw);
+  padding: 44px 44px 34px 44px;
+  border-radius: 28px;
+
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  transition: opacity .75s ease, transform .75s ease;
+}
+
+.final-card.show{
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* text reveal (fast + elegant) */
+.final-content{
+  font-size: clamp(15px, 1.75vh, 20px);
+  line-height: 1.35;
+  color: rgba(255,255,255,0.95);
+}
+
+.final-content p{
+  margin: 0 0 14px 0;
+}
+
+.final-line{
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.final-line.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* memory button higher + fades in */
+.memory-btn{
+  margin-top: 18px;           /* makes it higher (not hugging bottom) */
+  align-self: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.memory-btn.show{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Back button outside card (bottom-left) + floating */
+.final-back{
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 9999;
+}
+.final-back.btn-float,
+.final-back{
+  animation: floatBtn 2.2s ease-in-out infinite;
+}
+
+/* make card wider on big screens */
+@media (min-width: 900px){
+  .final-card{
+    width: min(1080px, 94vw);
+  }
+}

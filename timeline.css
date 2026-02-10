@@ -1,0 +1,457 @@
+/* Timeline page only – doesn't touch your other pages */
+
+.timeline-page{
+  /* keep your first-page vibe, but full-screen scrollable */
+  margin:0;
+  min-height:100vh;
+  background: radial-gradient(circle at top, #4a001f, #2a0012);
+  font-family:"Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:#fff;
+
+  /* IMPORTANT: allow scrolling */
+  overflow: hidden;
+}
+
+/* Sticky header */
+.mem-topbar{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 78px;
+  z-index: 50;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  background: rgba(0,0,0,0.18);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.mem-title{
+  font-family:"Playfair Display", serif;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  font-size: 1.65rem;
+  text-shadow: 0 12px 26px rgba(0,0,0,0.55);
+}
+
+/* Music button – floating + shiny */
+.music-btn{
+  position: fixed;
+  right: 16px;
+  top: 90px;
+  z-index: 60;
+
+  border: none;
+  padding: 12px 18px;
+  border-radius: 999px;
+
+  background: rgba(255,179,217,0.95);
+  color:#3b0018;
+  font-weight: 900;
+  cursor: pointer;
+
+  box-shadow: 0 14px 30px rgba(0,0,0,0.45),
+              0 0 20px rgba(255,179,217,0.25);
+  animation: memFloat 2.4s ease-in-out infinite;
+  transition: transform .18s ease;
+}
+.music-btn:hover{ transform: scale(1.06); }
+.music-btn:active{ transform: scale(1.02); }
+
+@keyframes memFloat{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-4px); }
+}
+
+/* Back button outside (bottom-left) */
+.mem-back{
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+
+  border:none;
+  padding: 12px 18px;
+  border-radius: 999px;
+
+  background: rgba(255,179,217,0.95);
+  color:#3b0018;
+  font-weight: 900;
+  cursor:pointer;
+
+  box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+  animation: memFloat 2.4s ease-in-out infinite;
+  transition: transform .18s ease;
+}
+.mem-back:hover{ transform: scale(1.06); }
+
+/* Scroll container UNDER header */
+.mem-scroll{
+  position: fixed;
+  inset: 78px 0 0 0; /* starts under sticky header */
+  overflow-y: auto;
+  padding: 18px 16px 88px; /* bottom padding so back button never overlaps */
+}
+
+/* List width */
+.mem-list{
+  width: min(1060px, 96vw);
+  margin: 0 auto;
+  display:flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Card */
+.mem-card{
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 22px;
+  box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+
+  padding: 18px 18px 16px;
+}
+
+/* header row inside card */
+.mem-meta{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.mem-date{
+  font-family:"Playfair Display", serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.mem-place{
+  opacity: 0.95;
+  font-weight: 800;
+}
+
+.mem-caption{
+  margin: 8px 0 14px 0;
+  opacity: 0.95;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* Polaroid grid (same-size tiles) */
+.mem-grid{
+  display:grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  align-items: start;
+}
+
+/* Polaroid tile */
+.polaroid{
+  position: relative;
+  background: rgba(255,255,255,0.92);
+  border-radius: 14px;
+  padding: 10px 10px 18px 10px;
+  box-shadow: 0 18px 32px rgba(0,0,0,0.35);
+  transform: rotate(var(--rot, -1deg));
+  transition: transform .18s ease, filter .18s ease;
+}
+
+/* uniform media size */
+.polaroid .media{
+  width: 100%;
+  aspect-ratio: 3 / 3;     /* cleaner square like card 2 vibe */
+  max-height: 400px;       /* keeps everything smaller */
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+}
+
+
+.polaroid img,
+.polaroid video{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display:block;
+}
+
+/* mute videos looks nicer */
+.polaroid video{
+  background: #000;
+}
+
+/* subtle tape corners */
+.polaroid::before,
+.polaroid::after{
+  content:"";
+  position:absolute;
+  top:-10px;
+  width:72px;
+  height:22px;
+  background: rgba(255,179,217,0.55);
+  border-radius: 8px;
+  box-shadow: 0 10px 18px rgba(0,0,0,0.18);
+}
+.polaroid::before{ left: 14px; transform: rotate(-8deg); }
+.polaroid::after{ right: 14px; transform: rotate(10deg); }
+
+.polaroid:hover{
+  transform: rotate(var(--rot, -1deg)) scale(1.03);
+  filter: brightness(1.02);
+}
+
+/* WIDE tiles for special videos */
+.polaroid.wide{
+  grid-column: span 2;
+}
+@media (max-width: 520px){
+  .polaroid.wide{ grid-column: span 1; }
+}
+.mem-end-note{
+  text-align:center;
+  padding: 40px 20px 60px;
+  font-family:"Playfair Display", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+.book-cover{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, #4a001f, #2a0012);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.book-cover.hide{
+  opacity:0;
+  transform: scale(1.03);
+  pointer-events:none;
+}
+
+.cover-card{
+  width:min(720px, 92vw);
+  padding: 34px 28px;
+  border-radius: 26px;
+  text-align:center;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 24px 55px rgba(0,0,0,0.45);
+  backdrop-filter: blur(10px);
+}
+
+.cover-title{
+  font-family: "Playfair Display", serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  margin-bottom: 10px;
+}
+
+.cover-sub{
+  opacity:0.9;
+  margin-bottom: 22px;
+}
+
+.cover-btn{
+  background: var(--btn);
+  color: var(--btnText);
+  border:none;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  cursor:pointer;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.40);
+  animation: floatBtn 2.2s ease-in-out infinite;
+}
+body.timeline-locked .timeline-wrap,
+body.timeline-locked header{
+  opacity:0;
+  pointer-events:none;
+  transform: translateY(8px);
+}
+
+.timeline-wrap, header{
+  transition: opacity .6s ease, transform .6s ease;
+}
+/* ================= Memory Book Cover (Envelope page vibe) ================= */
+
+.book-cover{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+
+  /* same vibe as envelope page (deep red/pink) */
+  background:
+    radial-gradient(circle at 50% 32%, rgba(255,210,230,0.10), transparent 55%),
+    radial-gradient(circle at 12% 18%, rgba(255,255,255,0.08), transparent 45%),
+    radial-gradient(circle at 88% 72%, rgba(255,255,255,0.06), transparent 55%),
+    linear-gradient(180deg, #9a0030 0%, #5a0016 55%, #2d000b 100%);
+
+  transition: opacity .65s ease, transform .65s ease;
+}
+
+.book-cover.hide{
+  opacity:0;
+  transform: scale(1.03);
+  pointer-events:none;
+}
+
+.cover-spotlight{
+  position:absolute;
+  width:min(760px, 96vw);
+  height:min(520px, 60vh);
+  border-radius: 30px;
+  background: radial-gradient(circle at 50% 40%, rgba(255,179,217,0.18), transparent 68%);
+  filter: blur(10px);
+  opacity: 0.9;
+}
+
+.cover-card{
+  position:relative;
+  z-index:2;
+  width:min(760px, 92vw);
+  padding: 34px 28px 30px 28px;
+  border-radius: 26px;
+  text-align:center;
+
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 26px 65px rgba(0,0,0,0.50);
+  backdrop-filter: blur(10px);
+}
+
+.cover-title{
+  font-family:"Playfair Display", serif;
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.96);
+  letter-spacing: 0.4px;
+}
+
+.cover-sub{
+  margin-top: 10px;
+  margin-bottom: 22px;
+  color: rgba(255,255,255,0.90);
+  font-weight: 600;
+}
+
+/* ✅ Glowy floating button like envelope page */
+.cover-btn{
+  border:none;
+  border-radius:999px;
+  padding: 14px 30px;
+  cursor:pointer;
+
+  background:#ffd1e3;
+  color:#5a0016;
+
+  font-family:"Playfair Display", serif;
+  font-weight: 900;
+  font-size: 1.10rem;
+
+  box-shadow:
+    0 16px 34px rgba(0,0,0,0.35),
+    0 0 0 2px rgba(255,255,255,0.10),
+    0 0 28px rgba(255,179,217,0.35);
+  transition: transform .18s ease, filter .18s ease;
+}
+
+.cover-btn:hover{
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.03);
+}
+
+.cover-btn:active{
+  transform: translateY(-1px) scale(1.03);
+}
+
+/* ✅ Back button bottom-left OUTSIDE */
+.cover-back-btn{
+  position:fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 3;
+
+  border:none;
+  border-radius: 14px;
+  padding: 10px 16px;
+
+  background: rgba(255,209,227,0.92);
+  color:#5a0016;
+  font-weight: 900;
+  cursor:pointer;
+
+  box-shadow: 0 14px 28px rgba(0,0,0,0.28);
+  transition: transform .18s ease;
+}
+
+.cover-back-btn:hover{ transform: translateY(-2px) scale(1.04); }
+
+/* Float animation (same vibe you used elsewhere) */
+.floaty{ animation: floatBtn 2.2s ease-in-out infinite; }
+@keyframes floatBtn{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-4px); }
+}
+/* ===== Bigger Polaroids (Except 2nd, 3rd & Last Card) ===== */
+
+/* Default bigger size */
+.timeline-card .polaroid{
+  width: 260px;
+  max-width: 260px;
+}
+
+/* Make media consistent size */
+.timeline-card .polaroid img,
+.timeline-card .polaroid video{
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Keep Card 2 same size */
+.timeline-card:nth-of-type(2) .polaroid{
+  width: 220px !important;
+}
+.timeline-card:nth-of-type(2) .polaroid img,
+.timeline-card:nth-of-type(2) .polaroid video{
+  height: 220px !important;
+}
+
+/* Keep Card 3 same size */
+.timeline-card:nth-of-type(3) .polaroid{
+  width: 220px !important;
+}
+.timeline-card:nth-of-type(3) .polaroid img,
+.timeline-card:nth-of-type(3) .polaroid video{
+  height: 220px !important;
+}
+
+/* Keep Last Card same size */
+.timeline-card:last-of-type .polaroid{
+  width: 220px !important;
+}
+.timeline-card:last-of-type .polaroid img,
+.timeline-card:last-of-type .polaroid video{
+  height: 220px !important;
+}

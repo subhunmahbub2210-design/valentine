@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💌</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="letter.css?v=3">
+</head>
+
+<body class="p2-body">
+<div id="floatLayer" aria-hidden="true"></div>
+  <div class="p2-delivery" id="deliveryOverlay">
+    <div class="p2-delivery-card">
+      <div class="p2-delivery-icon">📩</div>
+      <div class="p2-delivery-text">New message from your girlfriend…</div>
+      <div class="p2-delivery-sub">tap anywhere</div>
+    </div>
+  </div>
+
+  <div class="p2-fx" id="fxLayer" aria-hidden="true"></div>
+
+  <main class="p2-stage">
+    <section class="p2-envelope-wrap" id="envWrap">
+      <div class="p2-spotlight" aria-hidden="true"></div>
+
+      <!-- ✅ NEW: Decorative frame around envelope -->
+      <div class="p2-env-decor" aria-hidden="true"></div>
+
+      <h1 class="p2-headline">YOUR GF WANTED TO WRITE SOMETHING SO SHE DID</h1>
+
+      <div class="p2-envelope" id="envelope" aria-label="Envelope">
+        <div class="p2-env-back"></div>
+        <div class="p2-env-left"></div>
+        <div class="p2-env-right"></div>
+        <div class="p2-env-bottom"></div>
+        <div class="p2-env-flap"></div>
+
+        <div class="p2-env-seal" id="seal" title="Tap to open">💗</div>
+
+        <div class="p2-letter-peek" id="letterPeek" aria-hidden="true">
+          <div class="p2-letter-peek-top"></div>
+          <div class="p2-letter-peek-lines"></div>
+        </div>
+      </div>
+
+      <!-- ✅ Tap button floats now -->
+      <button class="p2-open-btn floaty" id="openBtn" type="button">Tap to open 💌</button>
+
+      <button class="p2-pull-btn" id="pullBtn" type="button">Pull it out ✨</button>
+
+      <p class="p2-hint">I made this for you… 🩷</p>
+
+      <button class="p2-back-tab" id="backBtn" type="button">↩ Back</button>
+    </section>
+
+    <section class="p2-letter" id="finalLetter" aria-label="Love letter">
+      <div class="p2-floral-frame" aria-hidden="true"></div>
+
+      <header class="p2-letter-head">
+        <h2 class="p2-title">To my favorite person,</h2>
+        <div class="p2-stamp" aria-hidden="true">🩷</div>
+      </header>
+
+      <div class="p2-content" id="letterText">
+        <p>Hieeeeee babe hehe 🩷</p>
+        <p>
+          I love you so much hehe. I want to tell you a lot of things.
+          I made this whole thing for you not because I’m extra (okay… I am),
+          but because you matter to me in a way I don’t always know how to say out loud haha.
+        </p>
+        <p>
+          I didn’t want it to feel random or normal, that’s why I came up with something extra HAHAHA.
+          Ok jokes apart — this is my way (one of the ways) of expressing my love.
+          And I genuinely love you a lot hehehe.
+        </p>
+        <p>Like tell me one reason not to love you huh 😭</p>
+        <p>
+          The way you take care of me… the way you don’t let me starve… you hug me while sleeping,
+          you don’t like to see me sad… you make sure I eat… you respect me… listen to my rants…
+          handle my mood swings… don’t let me sleep while being sad… try to fix things…
+          explain me everything like I’m a kid… say sorry even when you know it’s my fault…
+          make sure I’m comfortable in any situation… let me sleep in your arms even when your arms hurt…
+        </p>
+        <p>
+          You kiss my forehead, give your best to click my best pictures, the way my wishlist becomes your cart…
+          you hold my hands, kiss them, take me on long drives — and ESPECIALLY sleep on my lap
+          and try to make me feel special in every way possible hehe.
+        </p>
+        <p>
+          Just tell me how can I not love a man like you!! I love how you take care of me without even trying to make it obvious.
+          You make heavy days feel lighter. You stay. You show up every time something goes wrong between us.
+        </p>
+        <p>
+          I LOVE EVERYTHING ABOUT YOU HEHE. I’ve never been this happy before babe.
+          I have never cried outta happiness in these years hehe.
+          You are the kinda person I’ve always wanted… I could never ask for anything more hehe.
+        </p>
+        <p>
+          THANKS FOR COMING INTO MY LIFE AS A BLESSING. I LOVE YOU BABE 🩷
+          I’ve put my every effort to make this for you. Hope you’ll like it.
+        </p>
+      </div>
+
+      <footer class="p2-footer">
+        <button class="p2-back-btn" type="button" id="backBtn2">↩ Back</button>
+        <button class="p2-next-btn" type="button" id="nextBtn">There’s more…</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="letter.js?v=2"></script>
+  <script>
+const FLOAT_SET = ["🩷","💗","💖","💘","🧸","🎀"];
+const floatLayer = document.getElementById("floatLayer");
+
+function spawn(){
+  const el = document.createElement("div");
+  el.className="floater";
+  el.textContent = FLOAT_SET[Math.floor(Math.random()*FLOAT_SET.length)];
+  el.style.left = Math.random()*100 + "vw";
+  el.style.fontSize = (20 + Math.random()*24) + "px";
+  el.style.animationDuration = (6 + Math.random()*4) + "s";
+  floatLayer.appendChild(el);
+  setTimeout(()=>el.remove(),9000);
+}
+
+for(let i=0;i<25;i++) spawn();
+setInterval(spawn,500);
+</script>
+</body>
+</html>

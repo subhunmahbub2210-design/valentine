@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>📸</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- keep your global theme -->
+  <link rel="stylesheet" href="style.css?v=99" />
+  <!-- timeline-only styles -->
+  <link rel="stylesheet" href="timeline.css?v=99" />
+</head>
+
+<body class="timeline-page">
+  <!-- ✅ Memory Book Cover (Envelope vibe) -->
+<div class="book-cover" id="bookCover">
+  <div class="cover-spotlight" aria-hidden="true"></div>
+
+  <div class="cover-card glow-card">
+    <div class="cover-title">Our Memory Book 💗✨</div>
+    <div class="cover-sub">Tap to open the cutest chapter of us…</div>
+
+    <button class="cover-btn floaty" id="openBookBtn">Open our memory book 📖</button>
+  </div>
+
+  <!-- ✅ Back button OUTSIDE, bottom-left -->
+  <button class="cover-back-btn floaty" id="coverBackBtn">↩ Back</button>
+</div>
+
+
+  <!-- Sticky top bar -->
+  <header class="mem-topbar">
+    <div class="mem-title">Our memories 💗✨</div>
+  </header>
+
+  <!-- Music (NO autoplay — browser safe) -->
+  <audio id="bgMusic" preload="metadata" loop>
+    <source src="music/song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Music toggle -->
+  <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">
+    ▶ Play song
+  </button>
+
+  <!-- Back button (bottom-left) -->
+  <button class="mem-back" id="backBtn" type="button">↩ Back</button>
+
+  <!-- Scroll area starts UNDER the sticky header -->
+  <main class="mem-scroll">
+    <div class="mem-list" id="memList"></div>
+  </main>
+
+  <script src="timeline.js?v=99"></script>
+</body>
+</html>

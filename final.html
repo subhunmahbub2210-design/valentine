@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🤍</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css?v=41" />
+</head>
+
+<body class="final-page">
+
+  <!-- back button OUTSIDE card -->
+  <button class="final-back" type="button">↩ Back</button>
+
+  <main class="final-card glow-card" id="finalCard">
+
+    <div class="final-content" id="finalContent">
+      <p>It’s been more than a month since we’ve been together, and honestly? Accepting your date proposal after your 1000+ failed attempts (yes I was testing your patience 😭) was the best decision ever. And not even for a second have I regretted it.</p>
+
+      <p>In just one month, we’ve lived more than some people do in years. We’ve gone everywhere, made memories that are so us no one else could ever recreate them. We slept under the bright sky full of stars, went to the beach in full moon, climbed up to the mountains, saw waterfalls, got roasted by the sun (literally), watched movies, slept in the car, cuddled, went shopping, tried random food, explored the city, and even watched both the sunrise and sunset on the same day hehe.</p>
+
+      <p>Yes, we fought too — over the dumbest things sometimes 😭 — but somehow you always make sure we end up laughing together. And that’s my favorite part. The effort you put in, the way you care, the way you show up for me… it means everything.</p>
+
+      <p>I love you so, so much. More than sunsets, more than late night drives, more than your 1000 attempts combined. 🤍✨</p>
+    </div>
+
+    <button class="memory-btn btn-float" id="memBtn" type="button">See our memories ✨</button>
+
+  </main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  
+  // ===== Fade-in like letter page =====
+  const card = document.getElementById("finalCard");
+  const content = document.getElementById("finalContent");
+  const memBtn = document.getElementById("memBtn");
+
+  // card fades in first
+  setTimeout(() => card.classList.add("show"), 120);
+
+  // then lines reveal quickly
+  const ps = Array.from(content.querySelectorAll("p"));
+  ps.forEach(p => p.classList.add("final-line"));
+  ps.forEach((p, i) => {
+    setTimeout(() => p.classList.add("show"), 420 + i * 140);
+  });
+
+  // button appears with a tiny delay (feels premium)
+  setTimeout(() => memBtn.classList.add("show"), 650);
+
+  // ===== Buttons =====
+  memBtn.addEventListener("click", () => {
+    window.location.href = "timeline.html";
+  });
+
+  document.querySelector(".final-back").addEventListener("click", () => {
+    window.location.href = "valentine.html";
+  });
+
+});
+</script>
+
+</body>
+</html>

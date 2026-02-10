@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🩷</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#1a0009;
+  --bg2:#3a0018;
+  --pink:#ffb3d9;
+  --text:#ffffff;
+}
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+  font-family:"Poppins", sans-serif;
+  color:var(--text);
+}
+
+/* Floating hearts */
+#floatLayer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+}
+
+.floater{
+  position:absolute;
+  opacity:0.9;
+  animation: floatUp 8s linear infinite;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+}
+
+@keyframes floatUp{
+  from { transform: translateY(110vh); opacity:0; }
+  10% { opacity:1; }
+  to { transform: translateY(-120px); opacity:0; }
+}
+
+/* Center content */
+.intro-wrap{
+  text-align:center;
+  z-index:2;
+  width:min(700px, 90vw);
+}
+
+.line{
+  opacity:0;
+  transform:translateY(15px);
+  transition: all .8s ease;
+  font-size:1.6rem;
+  margin:18px 0;
+  letter-spacing:.4px;
+}
+
+.line.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.line.big{
+  font-family:"Playfair Display", serif;
+  font-size:2.3rem;
+}
+
+/* Button */
+.proceed-btn{
+  margin-top:40px;
+  background:var(--pink);
+  color:#3b0018;
+  border:none;
+  padding:16px 38px;
+  border-radius:999px;
+  font-size:1.15rem;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 14px 30px rgba(0,0,0,0.4);
+  opacity:0;
+  transform:translateY(15px);
+  transition:all .4s ease;
+  animation: floatBtn 2.5s ease-in-out infinite;
+}
+
+.proceed-btn.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes floatBtn{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-5px); }
+}
+
+.proceed-btn:hover{
+  transform: scale(1.07);
+  box-shadow:0 16px 36px rgba(255,179,217,0.5);
+}
+
+/* Fade out transition */
+.fade-out{
+  animation: fadeOut .7s ease forwards;
+}
+
+@keyframes fadeOut{
+  to{ opacity:0; transform:scale(1.03); }
+}
+</style>
+</head>
+
+<body>
+<div id="floatLayer"></div>
+
+<div class="intro-wrap" id="introWrap">
+  <div class="line big" id="l1">Your girlfriend has been working on something…</div>
+  <div class="line" id="l2">She may have overdone it.</div>
+  <div class="line" id="l3">Because she wanted it to be perfect.</div>
+  <div class="line" id="l4">So it took her more than 48 hours…</div>
+  <div class="line" id="l5">2 sleepless nights…</div>
+  <div class="line" id="l6">And way too much love to make.</div>
+
+  <button class="proceed-btn" id="proceedBtn">💌 Proceed carefully</button>
+</div>
+
+<script>
+/* Floating hearts */
+const FLOAT_SET = ["🩷","💗","💖","💘","🧸","🎀"];
+const floatLayer = document.getElementById("floatLayer");
+
+function spawn(){
+  const el = document.createElement("div");
+  el.className="floater";
+  el.textContent = FLOAT_SET[Math.floor(Math.random()*FLOAT_SET.length)];
+  el.style.left = Math.random()*100 + "vw";
+  el.style.fontSize = (20 + Math.random()*24) + "px";
+  el.style.animationDuration = (6 + Math.random()*4) + "s";
+  floatLayer.appendChild(el);
+  setTimeout(()=>el.remove(),9000);
+}
+for(let i=0;i<25;i++) spawn();
+setInterval(spawn,500);
+
+/* Story reveal */
+const lines = ["l1","l2","l3","l4","l5","l6"];
+lines.forEach((id,i)=>{
+  setTimeout(()=>{
+    document.getElementById(id).classList.add("show");
+  }, 900 + i*1200);
+});
+
+/* Show button after text */
+setTimeout(()=>{
+  document.getElementById("proceedBtn").classList.add("show");
+}, 900 + lines.length*1200 + 600);
+
+/* Button click */
+document.getElementById("proceedBtn").addEventListener("click",()=>{
+  // ✅ tell page 2 to fade in
+  sessionStorage.setItem("fromIntro", "1");
+
+  document.getElementById("introWrap").classList.add("fade-out");
+  setTimeout(()=>{
+    window.location.href="index.html";
+  },700);
+});
+</script>
+</body>
+</html>
